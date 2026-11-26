@@ -33,6 +33,7 @@ To learn SQL on this website there is no need to download anything - Just click 
 
 ### Advanced tutorials
 
+- [[Matching rows with a self-join]]
 - [String operations](https://datacamp.pxf.io/ZQrAgK?sharedId=learnsqlonline.org)
 - [Inner and outer joins](https://datacamp.pxf.io/ZQrAgK?sharedId=learnsqlonline.org)
 - [The UNION statement](https://datacamp.pxf.io/ZQrAgK?sharedId=learnsqlonline.org)
