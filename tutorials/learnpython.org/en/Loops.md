@@ -81,6 +81,25 @@ Here are a few examples:
         print("this is not printed because for loop is terminated because of break but not due to fail in condition")
 
 
+### Practice: Find the greatest common divisor
+
+Suppose you have two ribbons, 48 cm and 180 cm long. You want to cut both into equal pieces without wasting any ribbon. What is the longest each piece can be? Its length is the greatest common divisor (GCD) of 48 and 180.
+
+Use a `while` loop to find it. The `%` operator gives the remainder after division. For example, `180 % 48` is `36`. Any number that divides both 180 and 48 must also divide the leftover 36. That means you can replace the pair `(180, 48)` with `(48, 36)` and keep the same GCD.
+
+Complete the update inside the loop. Save the remainder before changing `a`. When `b` reaches zero, `a` holds the answer.
+
+    a, b = 180, 48
+    while b != 0:
+        remainder = a % b
+        a = b
+        b = ...  # Replace the dots with the new value of b.
+    print(a)
+
+#### Check your work
+
+Your loop should print `12`. Try swapping the starting numbers. Does the answer change? Then try `35` and `64`: only `1` divides both. To check where your loop first differs, print `a` and `b` at the start of each iteration and compare the remainders with the Euclidean steps in the [GCF calculator](https://theonlinecalculator.app/gcf-calculator/). GCF (greatest common factor) is another name for GCD.
+
 Exercise
 --------
 
