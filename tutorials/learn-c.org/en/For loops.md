@@ -33,6 +33,36 @@ the iterator `i` as the array index:
     /* sum now contains a[0] + a[1] + ... + a[9] */
     printf("Sum of the array is %d\n", sum);
 
+### Practice: Calculate a weighted grade
+
+The `scores` array holds a student's percentage scores. The `weights` array
+holds the percentage of the course grade that each score is worth. The same
+index selects a score and its weight.
+
+Fill in the loop so it multiplies each score by its weight and adds the product
+to `total`. The weights add up to 100, so divide the accumulated total by 100
+to get the weighted grade. Use the starter code below in the editor.
+
+    #include <stdio.h>
+
+    int main(void) {
+        double scores[] = {85.0, 92.0, 78.0};
+        int weights[] = {20, 30, 50};
+        double total = 0.0;
+        int i;
+
+        for (i = 0; i < 3; i++) {
+            /* Add the weighted score here. */
+        }
+
+        printf("Weighted grade: %.2f%%\n", total / 100.0);
+        return 0;
+    }
+
+Your program should print `Weighted grade: 83.60%`. You can also enter the
+three scores and their weights in the [Final Grade Calculator](https://finalgradecalculators.us/grade-calculator)
+to check your result.
+
 Exercise
 --------
 
