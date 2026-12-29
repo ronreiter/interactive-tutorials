@@ -43,8 +43,8 @@ You can also create a slice using the make function where you can also give an i
     // initial capacity of 5 which is later changed dynamically to meet the requirement
     exampleSlice := make([]int, 0, 5)
 
-    // You can skip the capacity and length and only give the type to get an empty slice
-    exampleSlice = make([]int)
+    // The length is required. If you omit the capacity, it defaults to the length.
+    exampleSlice = make([]int, 0) // length 0, capacity 0
 
 Exercise
 --------
