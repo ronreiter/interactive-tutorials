@@ -59,49 +59,97 @@ In the example above, we have two classes `Disposable` and `Activatable` that ac
 
 Exercise
 -------
-Create a mixin `Logger` that has a method `log(message: string)` to log messages. Combine this mixin with the `Activatable` class to create a new class `LoggedActivatable` that logs a message every time it's activated or deactivated.
+Combine the `Logger` mixin with `Activatable` to create `LoggedActivatable`. Override both methods to log the messages shown below. Use `super.activate()` and `super.deactivate()` to keep the original state changes.
+
+You can describe the added method with an interface named `LoggedActivatable` that extends `Logger`. TypeScript merges the interface with the class, while `applyMixins` copies the method at runtime.
 
 Tutorial Code
 -------
-    // Logger Mixin
+    class Activatable {
+        isActive = false;
+
+        activate() {
+            this.isActive = true;
+        }
+
+        deactivate() {
+            this.isActive = false;
+        }
+    }
+
     class Logger {
         log(message: string) {
             console.log(message);
         }
     }
-    
-    // Your LoggedActivatable class definition here
+
+    function applyMixins(derivedCtor: any, baseCtors: any[]) {
+        baseCtors.forEach(baseCtor => {
+            Object.getOwnPropertyNames(baseCtor.prototype).forEach(name => {
+                if (name !== "constructor") {
+                    derivedCtor.prototype[name] = baseCtor.prototype[name];
+                }
+            });
+        });
+    }
+
+    // Define LoggedActivatable and apply the Logger mixin here.
+
+    const item = new LoggedActivatable();
+    item.activate();
+    item.deactivate();
 
 Expected Output
 -------
-Upon calling `activate` or `deactivate` methods:
-
-    "Activating..."
-    "Deactivating..."
+    Activating...
+    Deactivating...
 
 Solution
 -------
+    class Activatable {
+        isActive = false;
+
+        activate() {
+            this.isActive = true;
+        }
+
+        deactivate() {
+            this.isActive = false;
+        }
+    }
+
     class Logger {
         log(message: string) {
             console.log(message);
         }
     }
-    
-    class LoggedActivatable extends Activatable implements Logger {
-        // Logger
-        log: (message: string) => void;
-    
-        // Override activate and deactivate
+
+    function applyMixins(derivedCtor: any, baseCtors: any[]) {
+        baseCtors.forEach(baseCtor => {
+            Object.getOwnPropertyNames(baseCtor.prototype).forEach(name => {
+                if (name !== "constructor") {
+                    derivedCtor.prototype[name] = baseCtor.prototype[name];
+                }
+            });
+        });
+    }
+
+    interface LoggedActivatable extends Logger {}
+
+    class LoggedActivatable extends Activatable {
         activate() {
             super.activate();
             this.log("Activating...");
         }
+
         deactivate() {
             super.deactivate();
             this.log("Deactivating...");
         }
     }
-    
+
     applyMixins(LoggedActivatable, [Logger]);
 
-
+    const item = new LoggedActivatable();
+    item.activate();
+    item.deactivate();
