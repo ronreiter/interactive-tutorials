@@ -49,14 +49,15 @@ Go also lets you ignore specific fields in the return values using the `_` varia
 	}
 
 
-We can also add named return values so that we dont need to deliberately return something in the function. But beware, use this only in small functions.
+With a named result, a bare `return` returns the current value of the result variable. In this example, `return` is equivalent to `return sum`. Use bare returns in short functions where the result is easy to follow.
 
     package main
 
 	import "fmt"
 
-    func add (a int, b int) (sum int) {         // here we are defining the variable name of what we are returning
-        sum = a + b                             // so no need for a return statement, go takes care of it
+    func add(a int, b int) (sum int) {
+        sum = a + b
+        return
     }
 
 	func main() {
