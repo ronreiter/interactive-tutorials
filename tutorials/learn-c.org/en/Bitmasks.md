@@ -10,7 +10,9 @@ The idea for bit masking is based on boolean logic.  For those not familiar, boo
 * a OR b - if either value is 1, the final value is 1, otherwise the final value is 0
 * a XOR b - if one value is 1 and the other value is 0, the final value is 1, otherwise the final value is 0
 
-In computing, one of these true/false values is a *bit*.  Primitives in C (`int`, `float`, etc) are made up of some number of bits, where that number is a multiple of 8.  For example, an `int` may be at least 16 bits in size, where a `char` may be 8 bits.  8 bits is typically referred to as a *byte*.  C guarantees that certain primitives are [at least some number](http://en.wikipedia.org/wiki/C_data_types#Basic_types) of bytes in size.  The introduction of `stdint.h`  in C11 allows the programmer to specify integer types that are exactly some number of bytes, which is extremely useful when using masks.
+In computing, one of these true/false values is a *bit*.  In C, a `char` occupies one byte. The `CHAR_BIT` macro in `<limits.h>` gives the number of bits in a byte, usually 8. The width of an `int` can also vary between systems.
+
+C99 introduced the `<stdint.h>` header. When an implementation provides `uint32_t`, for example, you know that masks of this type have exactly 32 bits.
 
 Bit masks are often used when setting flags.  Flags are values that can be in two states, such as 'on/off' and 'moving/stationary'.
 
